@@ -11,7 +11,7 @@ pipeline {
         stage('Checkout Code') {
             steps {
                 git branch: 'main',
-                url: 'https://github.com/<your-username>/node-js-getting-started.git'
+                url: 'https://github.com/abdulk5798/nodejs-devops-app.git'
             }
         }
 
@@ -39,8 +39,8 @@ pipeline {
             steps {
                 withCredentials([usernamePassword(
                     credentialsId: 'dockerhub-creds',
-                    usernameVariable: 'DOCKER_USER',
-                    passwordVariable: 'DOCKER_PASS'
+                    usernameVariable: 'abdul5798',
+                    passwordVariable: 'AK@5798'
                 )]) {
                     sh """
                     echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin
